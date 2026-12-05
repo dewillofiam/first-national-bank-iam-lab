@@ -38,14 +38,17 @@ A hands-on Identity and Access Management (IAM) lab built with VMware Workstatio
 - Installed the AD DS role and promoted the server as the first domain controller in a new forest.
 - Created the `fntbank.local` domain.
 - Verified the domain controller information using PowerShell.
+- Created the `BankShares` shared folder with department folders for Finance, IT, and Management.
+- Created department test users and tested access to department folders from the Windows 11 client.
+- Verified both permitted access and denied access for the tested user-folder combinations. See `documentation/user-and-group-management.md`.
 
 ### In progress
-- Configure and verify DNS records.
-- Build the organizational unit and user/group structure.
-- Configure Group Policy and account lockout settings.
-- Join a Windows client to the domain.
-- Test user logons and resource permissions.
-- Add supporting screenshots, notes, and scripts to this repository.
+- Configure Group Policy, including password and account lockout policies.
+- Test workstation restrictions and verify policy application.
+- Complete IAM security administration tests, including disabling accounts, password resets, lockout, and group membership changes.
+- Complete PowerShell user and group administration exercises.
+- Capture and organize screenshots and troubleshooting notes.
+- Publish the remaining project evidence and scripts to this repository.
 
 ## Repository structure
 
