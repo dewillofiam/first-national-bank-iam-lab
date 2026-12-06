@@ -43,8 +43,9 @@ A hands-on Identity and Access Management (IAM) lab built with VMware Workstatio
 - Verified both permitted access and denied access for the tested user-folder combinations. See `documentation/user-and-group-management.md`.
 
 ### In progress
-- Configure Group Policy, including password and account lockout policies.
-- Test workstation restrictions and verify policy application.
+- Configure and link the domain password policy and workstation-restrictions GPO.
+- Verify on the Windows 11 client that `FNTBANK-Workstation-Restrictions`, `Default Domain Policy`, and `FNTBANK-Domain-Password-Policy` appear under Applied Group Policy Objects using `gpresult /r /scope computer`.
+- Configure the workstation removable-storage write restriction: `Removable Disks: Deny write access` is enabled in the workstation GPO.
 - Complete IAM security administration tests, including disabling accounts, password resets, lockout, and group membership changes.
 - Complete PowerShell user and group administration exercises.
 - Capture and organize screenshots and troubleshooting notes.
