@@ -1,8 +1,8 @@
 # PowerShell Administration
 
-This document records the PowerShell administration exercises for the First National Bank IAM training lab. The goal is to document the commands, their purpose, and the observed results so the work can be reviewed later.
+This document records the PowerShell administration exercises completed in the First National Bank IAM training lab. The goal was to create and manage Active Directory users, work with security-group membership, and retrieve user and group information.
 
-> **Learning note:** These are guided lab exercises. The commands are included as learning evidence, not as a claim of professional PowerShell experience. Results should be recorded only after they have been observed in the virtual lab.
+> **Learning note:** These are guided hands-on lab exercises. The commands are included as learning evidence, not as a claim of professional PowerShell experience.
 
 ## Lab environment
 
@@ -14,62 +14,99 @@ This document records the PowerShell administration exercises for the First Nati
 | Server OS | Windows Server 2022 |
 | Test organizational unit | `OU=IT Department,DC=fntbank,DC=local` |
 
-## Planned exercises and status
+## Completed exercises
 
-### 1. Create an Active Directory user
+### 1. Create Active Directory users
 
-**Test account:** Alex Morgan (`amorgan`)
+Two test accounts were created in the IT Department OU using PowerShell.
 
-**Intended location:** IT Department OU
+**Alex Morgan**
+- Display name: Alex Morgan
+- Username: `amorgan`
+- User principal name: `amorgan@fntbank.local`
+- Final verified state: Enabled
+- Password was reset during the exercise, and the account was subsequently enabled.
 
-The following command is prepared for the lab. It prompts for a temporary password as a secure string rather than placing a password directly in the command or repository.
+**Kevin Anderson**
+- Display name: Kevin Anderson
+- Username: `kanderson`
+- User principal name: `kanderson@fntbank.local`
+- Created with the account enabled and the change-password-at-logon option set.
+- Verified with `Get-ADUser`; the result showed `Enabled = True`.
+
+Example command used to create Kevin Anderson:
 
 ```powershell
-$Password = Read-Host "Enter a temporary password for Alex Morgan" -AsSecureString
-New-ADUser `
-    -Name "Alex Morgan" `
-    -GivenName "Alex" `
-    -Surname "Morgan" `
-    -SamAccountName "amorgan" `
-    -UserPrincipalName "amorgan@fntbank.local" `
-    -Path "OU=IT Department,DC=fntbank,DC=local" `
-    -AccountPassword $Password `
-    -Enabled $true `
-    -ChangePasswordAtLogon $true
+$Password = Read-Host "Enter a temporary password for Kevin" -AsSecureString
+
+New-ADUser -Name "Kevin Anderson" -GivenName "Kevin" -Surname "Anderson" -SamAccountName "kanderson" -UserPrincipalName "kanderson@fntbank.local" -Path "OU=IT Department,DC=fntbank,DC=local" -AccountPassword $Password -Enabled $true -ChangePasswordAtLogon $true
 ```
 
-**Expected outcome:** An enabled AD user named Alex Morgan with logon name `amorgan` is created in the IT Department OU and is required to change the temporary password at first logon.
+The password was entered interactively as a secure string and is not included in this repository.
 
-**Status:** Pending verification. The command has been provided for execution; a successful result has not yet been recorded in this document.
+### 2. Add users to a security group
 
-### 2. Add a user to a security group
+Added Kevin Anderson to the `IT Support` group:
 
-**Status:** Pending.
+```powershell
+Add-ADGroupMember -Identity "IT Support" -Members kanderson
+```
 
-Record the selected account and group, the command used, and a verification of the resulting membership after the exercise is performed.
+The command completed without an error. Group membership was then checked with:
+
+```powershell
+Get-ADGroupMember -Identity "IT Support" | Select-Object Name,SamAccountName
+```
+
+**Observed members in the verification output:**
+
+| Name | SamAccountName |
+|---|---|
+| Alex Morgan | `amorgan` |
+| Kevin Anderson | `kanderson` |
+
+This output verifies that both accounts were members of the group at the time of the check.
 
 ### 3. Retrieve user and group information
 
-**Status:** Pending.
+Verified Kevin Anderson's account status:
 
-Record the query commands and the relevant output after they are run in the lab.
+```powershell
+Get-ADUser kanderson -Properties Enabled | Select-Object Name,SamAccountName,Enabled
+```
+
+**Observed result:** Kevin Anderson, `kanderson`, `Enabled = True`.
+
+Retrieved the IT Support group properties:
+
+```powershell
+Get-ADGroup "IT Support" -Properties GroupScope,GroupCategory | Select-Object Name,GroupScope,GroupCategory
+```
+
+**Observed result:**
+
+| Name | GroupScope | GroupCategory |
+|---|---|---|
+| IT Support | Global | Security |
 
 ### 4. Check an account's status
 
-**Status:** Pending.
+The account-status check above confirmed that Kevin Anderson's account was enabled. Alex Morgan's account was also checked during the exercise and showed `Enabled = True`.
 
-Record the account-status query and the observed enabled or disabled state.
+## Summary of demonstrated tasks
+
+- Created Active Directory test users with `New-ADUser`.
+- Used `Read-Host -AsSecureString` to enter a temporary password without placing it in the command text.
+- Reset and enabled an account during the Alex Morgan exercise.
+- Added a user to a security group with `Add-ADGroupMember`.
+- Retrieved user details with `Get-ADUser`.
+- Retrieved group membership with `Get-ADGroupMember`.
+- Retrieved group scope and category with `Get-ADGroup`.
 
 ## Evidence and documentation standard
 
-For each exercise, capture:
-- The command used, with passwords and other secrets excluded.
-- A brief explanation of the command's purpose.
-- The actual output or a screenshot showing the result.
-- A verification step confirming the resulting Active Directory state.
-
-Do not publish passwords, password hashes, recovery keys, or other credentials. Do not describe a planned command as successfully completed until its result has been verified.
+The results above were checked in the Windows Server 2022 PowerShell session. Screenshots should be added to the repository's evidence folder as part of the final portfolio review. Do not publish passwords, password hashes, recovery keys, or other credentials.
 
 ## Interview preparation
 
-This repository documents a learning project. It is appropriate to describe these activities as guided hands-on lab practice and to explain the commands using the notes here. It should not imply prior professional PowerShell experience.
+This repository documents a learning project. It is appropriate to describe these activities as guided hands-on lab practice and to explain the commands using these notes. It should not imply prior professional PowerShell experience.
