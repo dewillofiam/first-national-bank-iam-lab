@@ -22,6 +22,42 @@ The domain contains the following Group Policy Objects relevant to this lab:
 
 The `FNTBANK-Workstation-Restrictions` GPO is linked to the `Workstations` organizational unit.
 
+## Domain password and account lockout policy
+
+The `FNTBANK-Domain-Password-Policy` GPO is linked to the `fntbank.local` domain. Its configured settings are:
+
+| Policy | Configured value |
+|---|---:|
+| Minimum password length | 12 characters |
+| Maximum password age | 90 days |
+| Minimum password age | 1 day |
+| Enforce password history | 10 passwords remembered |
+| Password complexity | Enabled |
+| Store passwords using reversible encryption | Disabled |
+| Account lockout threshold | 5 invalid logon attempts |
+| Account lockout duration | 15 minutes |
+| Reset account lockout counter after | 15 minutes |
+
+### GPO precedence troubleshooting
+
+During the IAM lockout exercise, the effective domain policy initially did not match the custom GPO. The domain's `Default Domain Policy` had link order 1, while `FNTBANK-Domain-Password-Policy` had link order 2. The effective domain lockout threshold was therefore reported as 0 (disabled).
+
+The link order was corrected using Group Policy Management PowerShell so that `FNTBANK-Domain-Password-Policy` had link order 1. After refreshing policy, `Get-ADDefaultDomainPasswordPolicy` reported the effective values below:
+
+| Effective domain property | Verified value |
+|---|---:|
+| LockoutThreshold | 5 |
+| LockoutDuration | 00:15:00 |
+| LockoutObservationWindow | 00:15:00 |
+| MinPasswordLength | 12 |
+| MaxPasswordAge | 90 days |
+| MinPasswordAge | 1 day |
+| PasswordHistoryCount | 10 |
+| ComplexityEnabled | True |
+| ReversibleEncryptionEnabled | False |
+
+This verification was performed on the domain controller. The GPO link order and effective settings were captured in PowerShell screenshots during the lab.
+
 ## Workstation restriction configured
 
 The following setting was configured in the workstation restrictions GPO:
@@ -68,9 +104,11 @@ This confirms that the Windows 11 computer is receiving the workstation restrict
 - [x] Removable disk write restriction configured as Enabled.
 - [x] Client policy refresh completed successfully.
 - [x] `gpresult` confirms the workstation GPO is applied.
+- [x] Domain password and account lockout GPO link precedence corrected.
+- [x] Effective domain password and account lockout settings verified with PowerShell.
 - [ ] Perform a direct removable-storage write test on the Windows 11 client and record the result.
 
-The direct behavior test is intentionally left open. A successful policy refresh and an applied-GPO listing confirm policy delivery, but do not by themselves prove the removable-storage restriction's behavior on a physical or virtual removable drive.
+The direct removable-storage behavior test is intentionally left open. A successful policy refresh and an applied-GPO listing confirm policy delivery, but do not by themselves prove the removable-storage restriction's behavior on a physical or virtual removable drive.
 
 ## Evidence to add
 
@@ -79,6 +117,7 @@ Add the original lab screenshots showing:
 - The enabled `Removable Disks: Deny write access` setting.
 - The successful `gpupdate /force` result.
 - The `gpresult /r /scope computer` output showing the applied GPOs.
+- The domain GPO link order and effective `Get-ADDefaultDomainPasswordPolicy` output.
 - The direct removable-storage write test after it is performed.
 
 ## Security note
