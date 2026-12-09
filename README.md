@@ -32,6 +32,7 @@ A hands-on Identity and Access Management (IAM) lab built with VMware Workstatio
 ## Current progress
 
 ### Completed
+
 - Installed Windows Server 2022 in VMware Workstation.
 - Configured the server's static IPv4 address.
 - Set the server to use its own IP address for DNS.
@@ -39,17 +40,16 @@ A hands-on Identity and Access Management (IAM) lab built with VMware Workstatio
 - Created the `fntbank.local` domain.
 - Verified the domain controller information using PowerShell.
 - Created the `BankShares` shared folder with department folders for Finance, IT, and Management.
-- Created department test users and tested access to department folders from the Windows 11 client.
-- Verified both permitted access and denied access for the tested user-folder combinations. See `documentation/user-and-group-management.md`.
+- Created department test users and tested access to department folders from the Windows 11 client. See `documentation/user-and-group-management.md`.
+- Configured the domain password and account lockout policies. Corrected GPO precedence so `FNTBANK-Domain-Password-Policy` has link order 1, then verified the effective domain settings using `Get-ADDefaultDomainPasswordPolicy`.
+- Created and linked `FNTBANK-Workstation-Restrictions` to the `Workstations` OU, enabled `Removable Disks: Deny write access`, and verified policy application on the Windows 11 client using `gpresult /r /scope computer`. Direct removable-storage behavior testing remains pending. See `documentation/group-policy.md`.
+- Completed IAM security administration tests: disabled and re-enabled John Smith, reset his password, triggered and verified account lockout after five failed attempts under the effective domain policy, removed him from `IT Support`, and confirmed that access to the IT share folder was denied afterward. See `documentation/iam-security-administration.md`.
 
 ### In progress
-- Configure and link the domain password policy and workstation-restrictions GPO.
-- Verify on the Windows 11 client that `FNTBANK-Workstation-Restrictions`, `Default Domain Policy`, and `FNTBANK-Domain-Password-Policy` appear under Applied Group Policy Objects using `gpresult /r /scope computer`.
-- Configure the workstation removable-storage write restriction: `Removable Disks: Deny write access` is enabled in the workstation GPO.
-- Complete IAM security administration tests, including disabling accounts, password resets, lockout, and group membership changes.
+
 - Complete PowerShell user and group administration exercises.
-- Capture and organize screenshots and troubleshooting notes.
-- Publish the remaining project evidence and scripts to this repository.
+- Capture and organize the remaining screenshots in the repository.
+- Complete troubleshooting notes and publish the remaining scripts and evidence.
 
 ## Repository structure
 
@@ -61,6 +61,7 @@ first-national-bank-iam-lab/
 │   ├── active-directory-setup.md
 │   ├── user-and-group-management.md
 │   ├── group-policy.md
+│   ├── iam-security-administration.md
 │   └── troubleshooting.md
 ├── scripts/
 │   └── README.md
