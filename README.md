@@ -47,7 +47,7 @@ A hands-on Identity and Access Management (IAM) lab built with VMware Workstatio
 
 ### In progress
 
-- Complete PowerShell user and group administration exercises.
+- Complete the PowerShell administration exercises documented in `documentation/powershell-administration.md`. The first exercise, creating Alex Morgan (`amorgan`), is awaiting execution and verification.
 - Capture and organize the remaining screenshots in the repository.
 - Complete troubleshooting notes and publish the remaining scripts and evidence.
 
@@ -62,6 +62,7 @@ first-national-bank-iam-lab/
 │   ├── user-and-group-management.md
 │   ├── group-policy.md
 │   ├── iam-security-administration.md
+│   ├── powershell-administration.md
 │   └── troubleshooting.md
 ├── scripts/
 │   └── README.md
@@ -86,7 +87,7 @@ Screenshots will be added to show the actual configuration and test results. Sen
 - IPv4 addressing and static network configuration
 - IAM concepts and account administration
 - Group Policy fundamentals
-- PowerShell administration
+- PowerShell administration (current guided lab exercises are in progress)
 - Technical documentation and troubleshooting
 
 ## Disclaimer
