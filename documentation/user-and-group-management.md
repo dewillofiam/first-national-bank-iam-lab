@@ -34,14 +34,10 @@ This document records the department file-share access tests performed in the Fi
 
 The confirmed tests demonstrate that access is being restricted by department. A user could open the department folder for which access was confirmed and received an access-denied message for tested folders outside that user's department.
 
-## Evidence to add
+## Evidence status
 
-Add screenshots to the repository showing:
-- The `BankShares` folder and its three department folders.
-- Successful access to each department's authorized folder.
-- Access-denied messages for unauthorized folder attempts.
-- The corresponding share and NTFS permission settings on the file server.
+The confirmed access results are documented above. The repository's current screenshot folders focus on Group Policy, IAM security administration, and PowerShell administration. Additional screenshots for the department share and its share/NTFS permissions can be added if you want this section to have visual evidence as well.
 
-## Next lab task
+## Project status
 
-Proceed to Group Policy configuration. Do not change the existing share or NTFS permissions unless a later test identifies a specific issue.
+The department access tests are complete to the extent recorded in the results table. Combinations marked “Not recorded” remain unverified and should not be described as granted or denied.
