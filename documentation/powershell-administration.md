@@ -105,7 +105,7 @@ The account-status check above confirmed that Kevin Anderson's account was enabl
 
 ## Evidence and documentation standard
 
-The results above were checked in the Windows Server 2022 PowerShell session. Screenshots should be added to the repository's evidence folder as part of the final portfolio review. Do not publish passwords, password hashes, recovery keys, or other credentials.
+The PowerShell verification screenshot is stored in `screenshots/powershell/powershell-user-group-verification.png`. The screenshot records the user and group verification performed in the Windows Server 2022 PowerShell session. Do not publish passwords, password hashes, recovery keys, or other credentials.
 
 ## Interview preparation
 
