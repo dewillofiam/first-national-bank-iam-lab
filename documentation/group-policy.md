@@ -110,15 +110,11 @@ This confirms that the Windows 11 computer is receiving the workstation restrict
 
 The direct removable-storage behavior test is intentionally left open. A successful policy refresh and an applied-GPO listing confirm policy delivery, but do not by themselves prove the removable-storage restriction's behavior on a physical or virtual removable drive.
 
-## Evidence to add
+## Evidence status
 
-Add the original lab screenshots showing:
-- The GPO link on the Workstations OU.
-- The enabled `Removable Disks: Deny write access` setting.
-- The successful `gpupdate /force` result.
-- The `gpresult /r /scope computer` output showing the applied GPOs.
-- The domain GPO link order and effective `Get-ADDefaultDomainPasswordPolicy` output.
-- The direct removable-storage write test after it is performed.
+The Group Policy screenshot folder contains the GPO configuration evidence. The documentation also records the PowerShell verification of effective domain password and lockout settings, and the client-side policy refresh and applied-GPO verification.
+
+The direct removable-storage write test has not yet been performed. Add a screenshot and record the observed result after that test is completed.
 
 ## Security note
 
