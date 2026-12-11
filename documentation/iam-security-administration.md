@@ -99,18 +99,19 @@ At the end of the exercise, John Smith was enabled and unlocked, but was no long
 - [x] Remove a user from a security group.
 - [x] Confirm that access is removed when permissions are no longer granted.
 
-## Evidence to add
+## Evidence status
 
-Add the original screenshots from the lab showing:
-- The disabled account context-menu option.
-- The password reset confirmation.
-- The Windows 11 account lockout message.
-- The domain controller PowerShell output showing `LockedOut = True`.
-- The Member Of tab before and after removing `IT Support`.
-- The Windows 11 access-denied message for the IT department folder.
+The IAM security administration screenshot folder contains six evidence images:
 
-Do not publish the temporary password or any other credentials.
+- `01-account-lockout.png`
+- `02-before-group-removal.png`
+- `03-after-group-removal.png`
+- `04-access-denied.png`
+- `05-password-reset-confirmed.png`
+- `06-powershell-lockout-verification.png`
 
-## Next lab task
+The final image verifies John Smith's account state with `LockedOut = True` and `BadPwdCount = 5`. Do not publish the temporary password or any other credentials.
 
-Proceed to PowerShell administration: create a user, add a user to a security group, retrieve user and group information, check account status, and document the commands and results.
+## Project status
+
+The IAM security administration exercises and their screenshot evidence are complete.
