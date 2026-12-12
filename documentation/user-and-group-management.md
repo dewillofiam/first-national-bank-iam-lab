@@ -1,6 +1,6 @@
 # Department User and Folder Access Testing
 
-This document records the department file-share access tests performed in the First National Bank IAM training lab.
+This document records the department user, security-group, folder-permission, and access tests performed in the First National Bank IAM training lab.
 
 ## Lab resources
 
@@ -8,36 +8,72 @@ This document records the department file-share access tests performed in the Fi
 - NetBIOS domain: `FNTBANK`
 - File server: `FNT-DC01`
 - Shared folder: `\\FNT-DC01\BankShares`
+- Local folder path: `C:\BankShares`
 - Department folders: `Finance`, `IT`, and `Management`
 - Client: Windows 11 x64 virtual machine
 
-## Test results recorded from the lab
+## Department users and groups
 
-| Test account | Finance | IT | Management |
-|---|---|---|---|
-| John Smith (`FNTBANK\jsmith`) | Access denied | Access granted | Access denied |
-| Michael Johnson (`mjohnson@fntbank.local`) | Access granted | Access denied | Not recorded |
-| Williams (`swilliams@fntbank.local`) | Access denied | Not recorded | Access granted |
+| Department | Test user | Security group |
+|---|---|---|
+| IT | John Smith (`FNTBANK\jsmith`) | IT Support |
+| Finance | Michael Johnson (`mjohnson@fntbank.local`) | Finance Users |
+| Management | Sarah Williams (`swilliams@fntbank.local`) | Management Users |
 
-“Not recorded” means that a result for that particular user-folder combination has not been confirmed in the screenshots available for this documentation. It is not being treated as either granted or denied.
+## Folder permissions
+
+The `BankShares` directory contains separate Finance, IT, and Management folders.
+
+The department folder permissions were configured to grant the corresponding department security group Modify access:
+
+- Finance folder: Finance Users
+- IT folder: IT Support
+- Management folder: Management Users
+
+The Finance permission review also documented the removal of the general `Users` permission entry. The Finance Users group was then shown with Modify permission.
+
+## Access test results
+
+Each test user signed in to the Windows client with their own department account and attempted to open the department folders.
+
+| Test account | Department folder tested | Result |
+|---|---|---|
+| John Smith | IT | Access granted |
+| John Smith | Finance | Access denied |
+| Michael Johnson | Finance | Access granted |
+| Michael Johnson | IT | Access denied |
+| Sarah Williams | Management | Access granted |
+| Sarah Williams | Finance | Access denied |
+
+These are the access results confirmed during the tests described above. Other user-folder combinations are not recorded here as tested results.
 
 ## Observations
 
-- John Smith was able to open the IT department folder and see the test file named `IT Text`.
-- John Smith received an access-denied message when attempting to open Finance and Management.
-- Michael Johnson was able to open Finance and see the test file named `Finance text`.
-- Michael Johnson received an access-denied message when attempting to open IT.
-- Williams was able to open Management and see the test file named `management text`.
-- Williams received an access-denied message when attempting to open Finance.
+- John Smith successfully accessed the IT folder and was denied access to Finance.
+- Michael Johnson successfully accessed the Finance folder and was denied access to IT.
+- Sarah Williams successfully accessed the Management folder and was denied access to Finance.
+- The results demonstrate department-based access control for the folder combinations tested.
+
+## Screenshot evidence
+
+The screenshots are stored in `screenshots/user-and-group-management/`.
+
+| Screenshot | Evidence |
+|---|---|
+| `01 IT department users and group.png` | IT department user and group |
+| `02 management department users and group.png` | Management department user and group |
+| `03 finance department users and group.png` | Finance department user and group |
+| `04 IT support group members.png` | Members of IT Support |
+| `05 management group members.png` | Members of Management Users |
+| `06 finance group members.png` | Members of Finance Users |
+| `07 bankshares folder structure.png` | Finance, IT, and Management folder structure |
+| `08 configured finance folder permissions .png` | Finance folder permission configuration |
+| `09configured IT folder permissions .png` | IT folder permission configuration |
+| `10 configured management folder permissions .png` | Management folder permission configuration |
+| `11 finance permissions before removal.png` | Finance permissions before removing the general Users entry |
+| `12 finance general users permission removed.png` | Finance permissions after removing the general Users entry |
+| `13 finance users modify permission.png` | Finance Users group configured with Modify permission |
 
 ## Outcome
 
-The confirmed tests demonstrate that access is being restricted by department. A user could open the department folder for which access was confirmed and received an access-denied message for tested folders outside that user's department.
-
-## Evidence status
-
-The confirmed access results are documented above. The repository's current screenshot folders focus on Group Policy, IAM security administration, and PowerShell administration. Additional screenshots for the department share and its share/NTFS permissions can be added if you want this section to have visual evidence as well.
-
-## Project status
-
-The department access tests are complete to the extent recorded in the results table. Combinations marked “Not recorded” remain unverified and should not be described as granted or denied.
+The department accounts, security groups, and folder permissions were configured and tested. The successful and denied access results above provide evidence that users could access their assigned department folder while access to the tested non-department folder was denied.
