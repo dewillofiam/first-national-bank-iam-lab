@@ -1,99 +1,66 @@
 # First National Bank IAM Lab
 
-A hands-on Identity and Access Management (IAM) lab built with VMware Workstation and Windows Server 2022. The project documents an Active Directory domain deployment, DNS and IPv4 configuration, user and group administration, Group Policy, account security, and PowerShell administration.
+This project is a Windows Server and Active Directory lab built in VMware Workstation. I used a fictional bank environment to practice setting up a domain, managing users and groups, configuring Group Policy, testing folder access, and carrying out basic account administration with PowerShell.
 
-> **Lab environment only:** First National Bank is a fictional training environment. Do not use real customer information, production credentials, or sensitive data in this repository.
-
-## Project goals
-
-- Deploy a Windows Server domain controller in VMware.
-- Configure static IPv4 addressing and DNS.
-- Install and configure Active Directory Domain Services (AD DS).
-- Create and organize users, groups, and organizational units.
-- Apply and verify Group Policy settings, including account lockout controls.
-- Join a Windows client to the domain.
-- Test authentication and department file-share permissions.
-- Perform basic IAM security administration.
-- Use PowerShell to manage Active Directory users and groups.
-- Document configuration and test results with screenshots.
+The lab uses Windows Server 2022 and a Windows 11 client. The screenshots and notes show the configuration and tests completed in the virtual environment.
 
 ## Lab environment
 
 | Component | Configuration |
 |---|---|
-| Hypervisor | VMware Workstation |
-| Server OS | Windows Server 2022 Standard Evaluation |
-| Server hostname | `FNT-DC01` |
+| Virtualization | VMware Workstation |
+| Server | Windows Server 2022 Standard Evaluation |
+| Domain controller | `FNT-DC01` |
 | Domain | `fntbank.local` |
-| NetBIOS domain name | `FNTBANK` |
-| Domain controller IPv4 | `192.168.192.10/24` |
+| NetBIOS name | `FNTBANK` |
+| Server IPv4 address | `192.168.192.10/24` |
 | Default gateway | `192.168.192.2` |
-| Preferred DNS server | `192.168.192.10` |
-| AD forest/domain functional level | Windows Server 2016 |
+| DNS server | `192.168.192.10` |
 | Client | Windows 11 x64 |
 
-## Project status
+## What I worked on
 
-### Completed
+- Set up Windows Server 2022 as the domain controller for a new Active Directory forest.
+- Configured the server's static IPv4 address and DNS.
+- Created department organizational units, user accounts, and security groups.
+- Joined a Windows 11 computer to the `fntbank.local` domain.
+- Created Finance, IT, and Management folders under the `BankShares` share.
+- Set folder permissions and tested access with department accounts.
+- Configured domain password and account lockout policies.
+- Created a workstation restrictions GPO and confirmed that it was applied to the Windows 11 client.
+- Tested account lockout, password reset, account enable and disable, and removal from a security group.
+- Used PowerShell to create users, manage group membership, and check account and group information.
 
-- Installed Windows Server 2022 in VMware Workstation and configured the server's static IPv4 address and DNS.
-- Installed AD DS and promoted `FNT-DC01` as the first domain controller in the `fntbank.local` forest.
-- Created the `BankShares` shared folder with Finance, IT, and Management department folders.
-- Created department test users and documented the confirmed department access tests.
-- Configured the domain password and account lockout policies. Corrected GPO precedence and verified the effective domain settings with PowerShell.
-- Created and linked `FNTBANK-Workstation-Restrictions` to the `Workstations` OU. Verified that the GPO was applied to the Windows 11 client. A direct removable-storage behavior test remains open.
-- Completed IAM security administration tests, including account disable/enable, password reset, account lockout verification, security-group removal, and an access-denied test.
-- Completed PowerShell administration exercises, including creating and verifying users, managing group membership, and inspecting group scope and category.
-- Added screenshot evidence for Group Policy, IAM security administration, and PowerShell administration.
+## Project evidence
 
-### Remaining validation
+The screenshots are organized by task:
 
-- Perform and document a direct removable-storage write test on the Windows 11 client.
-- Review whether additional screenshots are needed for the network, Active Directory setup, and department share-permission sections.
-- Complete a final consistency and presentation review of all documentation.
+- [Active Directory setup](screenshots/active-directory-setup/)
+- [User and group management](screenshots/user-and-group-management/)
+- [Group Policy](screenshots/group-policy/)
+- [IAM security administration](screenshots/iam-security-administration/)
+- [PowerShell administration](screenshots/powershell/)
 
-## Repository structure
+## Documentation
 
-```text
-first-national-bank-iam-lab/
-├── README.md
-├── documentation/
-│   ├── network-configuration.md
-│   ├── active-directory-setup.md
-│   ├── user-and-group-management.md
-│   ├── group-policy.md
-│   ├── iam-security-administration.md
-│   └── powershell-administration.md
-└── screenshots/
-    ├── group-policy/
-    ├── iam-security-administration/
-    └── powershell/
-```
+- [Network configuration](documentation/network-configuration.md)
+- [Active Directory setup](documentation/active-directory-setup.md)
+- [User and group management](documentation/user-and-group-management.md)
+- [Group Policy](documentation/group-policy.md)
+- [IAM security administration](documentation/iam-security-administration.md)
+- [PowerShell administration](documentation/powershell-administration.md)
 
-## Evidence folders
+## Skills practiced
 
-- [Group Policy screenshots](screenshots/group-policy/)
-- [IAM security administration screenshots](screenshots/iam-security-administration/)
-- [PowerShell administration screenshots](screenshots/powershell/)
-
-The screenshots document configuration and observed results from the virtual lab. Any behavior that has not been directly tested is identified as pending in the relevant documentation.
-
-## Skills demonstrated
-
-- Windows Server 2022 administration
+- Windows Server 2022
 - Active Directory Domain Services
-- DNS and IPv4 fundamentals
-- User, group, and organizational unit administration
-- File-share access testing
+- DNS and IPv4 configuration
+- Organizational units, users, and security groups
+- Shared folder permissions
 - Group Policy configuration and verification
-- Account security and IAM administration
-- PowerShell fundamentals for Active Directory
-- Technical documentation and troubleshooting
+- Account lockout and password administration
+- PowerShell for Active Directory
 
-## Interview preparation
+## About this lab
 
-This is a guided hands-on learning project. Be prepared to explain the lab environment, the purpose of each configuration, the commands used, what each screenshot verifies, and which tests remain incomplete. Describe the work as lab experience rather than professional production experience.
-
-## Disclaimer
-
-This is a personal learning project using a fictional organization and a virtual lab. It is not affiliated with, endorsed by, or connected to any real financial institution.
+First National Bank is a fictional organization created for this project. All accounts and settings belong to a private virtual lab. This project is for learning and demonstration. It is not a production banking environment and is not connected to a real financial institution.
