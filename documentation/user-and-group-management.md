@@ -73,7 +73,13 @@ The screenshots are stored in `screenshots/user-and-group-management/`.
 | `11 finance permissions before removal.png` | Finance permissions before removing the general Users entry |
 | `12 finance general users permission removed.png` | Finance permissions after removing the general Users entry |
 | `13 finance users modify permission.png` | Finance Users group configured with Modify permission |
+| `14 IT folder access granted for john smith.png` | John Smith successfully accessed the IT folder |
+| `15 Finance folder access denied for john smith.png` | John Smith was denied access to the Finance folder |
+| `16 Finance folder access granted for michael johnson.png` | Michael Johnson successfully accessed the Finance folder |
+| `17 IT folder access denied for Michael Johnson.png` | Michael Johnson was denied access to the IT folder |
+| `18 management folder access granted for sarah williams.png` | Sarah Williams successfully accessed the Management folder |
+| `19 finance folder access denied for sarah williams.png` | Sarah Williams was denied access to the Finance folder |
 
 ## Outcome
 
-The department accounts, security groups, and folder permissions were configured and tested. The successful and denied access results above provide evidence that users could access their assigned department folder while access to the tested non-department folder was denied.
+The department accounts, security groups, and folder permissions were configured and tested. The successful and denied access results above provide evidence that users could access their assigned department folder while access to the tested non-department folder was denied. The screenshot evidence for the documented access tests is uploaded to the repository.
