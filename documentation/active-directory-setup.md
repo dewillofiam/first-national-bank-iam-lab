@@ -1,45 +1,38 @@
-# Active Directory Domain Setup
+# Active Directory Setup
 
-This document records the Active Directory Domain Services (AD DS) deployment completed in the First National Bank IAM training lab.
+This document covers the Active Directory Domain Services setup for the First National Bank lab.
 
-## Lab configuration
+## Server and domain details
 
 | Item | Value |
 |---|---|
 | Server name | `FNT-DC01` |
 | Operating system | Windows Server 2022 Standard Evaluation |
-| Deployment type | New forest |
-| Root domain | `fntbank.local` |
-| NetBIOS domain name | `FNTBANK` |
-| Domain controller IPv4 | `192.168.192.10` |
+| Deployment | New forest |
+| Domain | `fntbank.local` |
+| NetBIOS name | `FNTBANK` |
+| Server IPv4 address | `192.168.192.10` |
 | DNS role | Installed with AD DS |
 | Global Catalog | Enabled |
+| Forest and domain functional level | Windows Server 2016 |
 
-The forest and domain functional levels shown during promotion were Windows Server 2016.
+## Installation
 
-## Deployment summary
+I installed the Active Directory Domain Services role and promoted the server as the first domain controller in a new forest.
 
-The Active Directory Domain Services role was installed, and the server was promoted as the first domain controller in a new forest named `fntbank.local`.
+During the promotion wizard, I entered `fntbank.local` as the root domain name. I selected DNS Server and Global Catalog. The wizard proposed `FNTBANK` as the NetBIOS name.
 
-During the wizard:
-
-1. **Deployment Configuration:** Selected the option to add a new forest.
-2. **Root domain name:** Entered `fntbank.local`.
-3. **Domain Controller Options:** Selected DNS Server and Global Catalog. The wizard showed Windows Server 2016 for the forest and domain functional levels.
-4. **DNS Options:** Left DNS delegation unchecked. The wizard displayed a delegation warning because it could not find an authoritative parent zone. For this standalone lab domain, no parent-zone delegation was configured.
-5. **Additional Options:** The wizard proposed the NetBIOS name `FNTBANK`.
-6. **Prerequisites Check:** The wizard reported that all prerequisite checks passed.
-7. **Installation:** Completed the promotion process. The server restarted and the domain administrator sign-in appeared as `FNTBANK\Administrator`.
+DNS delegation was left unchecked. The wizard displayed a delegation warning because there was no parent DNS zone configured for this private lab domain. The prerequisite checks passed and the promotion completed. The server restarted and displayed the domain sign-in.
 
 ## Verification
 
-After the restart, the domain controller information was checked in an elevated PowerShell session:
+I checked the domain controller from an elevated PowerShell session:
 
 ```powershell
 Get-ADDomainController -Identity $env:COMPUTERNAME
 ```
 
-The displayed output confirmed:
+The output showed:
 
 - Domain: `fntbank.local`
 - Forest: `fntbank.local`
@@ -49,18 +42,29 @@ The displayed output confirmed:
 - LDAP port: `389`
 - SSL port: `636`
 
-## Important DNS note
+I also opened Active Directory Users and Computers and confirmed that the domain was available. The Finance, IT, and Management department organizational units and the Workstations OU were visible.
 
-The DNS delegation warning in the wizard did not prevent the deployment. In this lab, `fntbank.local` is a private training domain and no public or parent DNS zone was configured to delegate it. The warning would need further attention in an environment where an existing parent DNS zone is expected to resolve this child domain.
+## Windows 11 domain join
 
-## Next steps
+The Windows 11 client was joined to `fntbank.local`. The confirmation message displayed:
 
-- Verify the forward lookup zone for `fntbank.local`.
-- Check that the domain controller has the expected AD DNS records, including service (SRV) records.
-- Create organizational units, security groups, and test user accounts.
-- Join a Windows client to `fntbank.local`.
-- Test Group Policy and access permissions.
+`Welcome to the fntbank.local domain.`
 
-## Security and privacy
+The client was then available for the domain user, Group Policy, and folder access exercises.
 
-This is a fictional lab. Do not add real user data, passwords, recovery keys, or production configuration secrets to this repository.
+## Screenshots
+
+The [Active Directory setup folder](../screenshots/active-directory-setup/) contains four screenshots:
+
+1. Server Manager showing the AD DS server.
+2. Active Directory Users and Computers showing the domain and organizational units.
+3. DNS Manager showing the `fntbank.local` forward lookup zone.
+4. Windows 11 confirmation after joining the domain.
+
+## DNS note
+
+The DNS delegation warning did not prevent this standalone lab deployment. No public or parent DNS zone was configured to delegate `fntbank.local`. In an environment with an existing parent DNS zone, delegation requirements would need to be reviewed.
+
+## Lab note
+
+This is a fictional training environment. Do not add real user information, passwords, recovery keys, or production configuration details to the repository.
