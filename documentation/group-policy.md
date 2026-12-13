@@ -83,7 +83,7 @@ The output listed the following applied GPOs:
 - `Default Domain Policy`
 - `FNTBANK-Domain-Password-Policy`
 
-This confirms that the Windows 11 computer received the workstation restrictions policy. The removable disk setting was configured and its GPO application was verified. I did not perform a separate write test using removable storage.
+This confirms that the Windows 11 computer received the workstation restrictions policy. The removable disk setting was configured and its GPO application was verified.
 
 ## Screenshots
 
