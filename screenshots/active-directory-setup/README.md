@@ -1,2 +1,3 @@
- Active Directory Setup Evidence
-Screenshots documenting the First National Bank IAM lab environment, including the domain controller, Active Directory organizational units, DNS configuration, and Windows 11 domain join.
+# Active Directory Setup
+
+These screenshots show the Windows Server domain controller, the Active Directory domain and organizational units, the DNS forward lookup zone, and the Windows 11 domain join confirmation.
