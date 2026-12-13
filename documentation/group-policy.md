@@ -1,121 +1,94 @@
-# Group Policy Configuration and Verification
+# Group Policy Configuration
 
-This document records the Group Policy work completed in the First National Bank IAM training lab.
+This document describes the Group Policy settings configured in the First National Bank lab and how I checked that they were applied.
 
 ## Lab environment
 
 | Item | Value |
 |---|---|
 | Domain | `fntbank.local` |
-| NetBIOS domain | `FNTBANK` |
-| Domain controller | `FNT-DC01.fntbank.local` |
-| Client | Windows 11 x64 |
+| Domain controller | `FNT-DC01` |
+| Windows client | Windows 11 x64 |
 | Workstation OU | `Workstations` |
 
 ## Group Policy objects
 
-The domain contains the following Group Policy Objects relevant to this lab:
+The lab uses these Group Policy Objects:
 
 - `Default Domain Policy`
 - `FNTBANK-Domain-Password-Policy`
 - `FNTBANK-Workstation-Restrictions`
 
-The `FNTBANK-Workstation-Restrictions` GPO is linked to the `Workstations` organizational unit.
+The domain password policy GPO is linked to `fntbank.local`. The workstation restrictions GPO is linked to the `Workstations` OU.
 
-## Domain password and account lockout policy
+## Password and account lockout settings
 
-The `FNTBANK-Domain-Password-Policy` GPO is linked to the `fntbank.local` domain. Its configured settings are:
+The `FNTBANK-Domain-Password-Policy` GPO was configured with the following settings:
 
-| Policy | Configured value |
+| Policy | Setting |
 |---|---:|
 | Minimum password length | 12 characters |
 | Maximum password age | 90 days |
 | Minimum password age | 1 day |
-| Enforce password history | 10 passwords remembered |
+| Password history | 10 passwords |
 | Password complexity | Enabled |
-| Store passwords using reversible encryption | Disabled |
-| Account lockout threshold | 5 invalid logon attempts |
+| Reversible encryption | Disabled |
+| Account lockout threshold | 5 invalid attempts |
 | Account lockout duration | 15 minutes |
-| Reset account lockout counter after | 15 minutes |
+| Reset lockout counter after | 15 minutes |
 
-### GPO precedence troubleshooting
+### Fixing the policy order
 
-During the IAM lockout exercise, the effective domain policy initially did not match the custom GPO. The domain's `Default Domain Policy` had link order 1, while `FNTBANK-Domain-Password-Policy` had link order 2. The effective domain lockout threshold was therefore reported as 0 (disabled).
+During the account lockout exercise, I found that the effective domain lockout threshold was still set to 0 even though the custom GPO contained a threshold of five attempts.
 
-The link order was corrected using Group Policy Management PowerShell so that `FNTBANK-Domain-Password-Policy` had link order 1. After refreshing policy, `Get-ADDefaultDomainPasswordPolicy` reported the effective values below:
+I checked the link order in Group Policy Management. The Default Domain Policy was taking precedence over the custom policy. I changed the link order so that `FNTBANK-Domain-Password-Policy` had order 1.
 
-| Effective domain property | Verified value |
-|---|---:|
-| LockoutThreshold | 5 |
-| LockoutDuration | 00:15:00 |
-| LockoutObservationWindow | 00:15:00 |
-| MinPasswordLength | 12 |
-| MaxPasswordAge | 90 days |
-| MinPasswordAge | 1 day |
-| PasswordHistoryCount | 10 |
-| ComplexityEnabled | True |
-| ReversibleEncryptionEnabled | False |
+After refreshing the policy, I checked the effective settings with:
 
-This verification was performed on the domain controller. The GPO link order and effective settings were captured in PowerShell screenshots during the lab.
+```powershell
+Get-ADDefaultDomainPasswordPolicy
+```
 
-## Workstation restriction configured
+The returned values included a lockout threshold of 5, a lockout duration of 15 minutes, and a lockout observation window of 15 minutes. The password settings also matched the values listed above.
 
-The following setting was configured in the workstation restrictions GPO:
+## Workstation restrictions
 
-**Path**
+I created the `FNTBANK-Workstation-Restrictions` GPO and linked it to the `Workstations` OU.
 
-`Computer Configuration > Policies > Administrative Templates > System > Removable Storage Access`
+The configured setting was:
 
-**Policy**
+**Computer Configuration > Policies > Administrative Templates > System > Removable Storage Access > Removable Disks: Deny write access**
 
-`Removable Disks: Deny write access`
+The setting was enabled in the Group Policy editor.
 
-**Configured state:** Enabled
+## Checking the Windows 11 client
 
-This setting is intended to prevent users on computers receiving this policy from writing to removable disks. The configuration was inspected in Group Policy Management Editor.
-
-## Client-side policy refresh and verification
-
-On the Windows 11 client, an elevated Command Prompt was used to refresh policy:
+I moved the `WIN-11PRO` computer account into the `Workstations` OU and refreshed policy from the client:
 
 ```cmd
 gpupdate /force
 ```
 
-The command reported that both Computer Policy and User Policy updates completed successfully.
+The command reported that the computer and user policy updates completed successfully.
 
-The applied computer policies were then checked with:
+I then checked the applied computer policies:
 
 ```cmd
 gpresult /r /scope computer
 ```
 
-The client output identified the policy source as `FNT-DC01.fntbank.local` and listed these applied GPOs:
+The output listed the following applied GPOs:
 
 - `FNTBANK-Workstation-Restrictions`
 - `Default Domain Policy`
 - `FNTBANK-Domain-Password-Policy`
 
-This confirms that the Windows 11 computer is receiving the workstation restrictions GPO and the two domain policies.
+This confirms that the Windows 11 computer received the workstation restrictions policy. The removable disk setting was configured and its GPO application was verified. I did not perform a separate write test using removable storage.
 
-## Validation status
+## Screenshots
 
-- [x] Workstation restrictions GPO linked to the Workstations OU.
-- [x] Removable disk write restriction configured as Enabled.
-- [x] Client policy refresh completed successfully.
-- [x] `gpresult` confirms the workstation GPO is applied.
-- [x] Domain password and account lockout GPO link precedence corrected.
-- [x] Effective domain password and account lockout settings verified with PowerShell.
-- [ ] Perform a direct removable-storage write test on the Windows 11 client and record the result.
+The [Group Policy screenshots](../screenshots/group-policy/) show the custom GPO, password settings, and account lockout settings.
 
-The direct removable-storage behavior test is intentionally left open. A successful policy refresh and an applied-GPO listing confirm policy delivery, but do not by themselves prove the removable-storage restriction's behavior on a physical or virtual removable drive.
+## Lab note
 
-## Evidence status
-
-The Group Policy screenshot folder contains the GPO configuration evidence. The documentation also records the PowerShell verification of effective domain password and lockout settings, and the client-side policy refresh and applied-GPO verification.
-
-The direct removable-storage write test has not yet been performed. Add a screenshot and record the observed result after that test is completed.
-
-## Security note
-
-This is a fictional training domain. Do not publish real credentials, recovery keys, personal data, or production configuration details.
+These settings were configured in a private virtual lab. They have not been tested as a production security policy.
