@@ -1,117 +1,81 @@
 # IAM Security Administration
 
-This document records the IAM security administration exercises performed in the First National Bank virtual lab.
+This document records the account and access administration exercises I completed in the First National Bank lab.
 
 ## Lab environment
 
 | Item | Value |
 |---|---|
 | Domain | `fntbank.local` |
-| NetBIOS domain | `FNTBANK` |
 | Domain controller | `FNT-DC01` |
 | Client | Windows 11 x64 |
-| Test user | John Smith (`FNTBANK\\jsmith`) |
-| Department OU | `IT Department` |
-| Department security group | `IT Support` |
-| File share | `\\\\FNT-DC01\\BankShares` |
-| Test folder | `IT` |
+| Test account | John Smith (`FNTBANK\jsmith`) |
+| Department OU | IT Department |
+| Security group | IT Support |
+| File share | `\\FNT-DC01\BankShares` |
+| Test folder | IT |
 
-## 1. Disable a test user account
+## Disable and re-enable an account
 
-John Smith was selected as the test account because the lab contained three department test users and no separate dedicated test account.
+I used John Smith's account for the exercise. I disabled it in Active Directory Users and Computers. The context menu then showed **Enable Account**, confirming the account was disabled.
 
-The account was disabled through Active Directory Users and Computers. The context menu subsequently displayed **Enable Account**, confirming that the account was disabled.
+I re-enabled the account before continuing with the sign-in and lockout tests.
 
-The account was later re-enabled so that authentication and account lockout testing could continue.
+## Reset the password
 
-## 2. Reset the user's password
+I reset John Smith's password through the **Reset Password** option in Active Directory Users and Computers. The console confirmed that the password had been changed.
 
-The password for John Smith was reset through the **Reset Password** option in Active Directory Users and Computers.
+I selected **User must change password at next logon**. The lab password is not included in this repository.
 
-The console displayed the confirmation message:
+## Test account lockout
 
-`The password for John Smith has been changed.`
+I used the Windows 11 client to attempt to sign in as `FNTBANK\jsmith` with an incorrect password.
 
-The **User must change password at next logon** option was selected. The new password is a lab credential and is intentionally not recorded in this repository.
+At first, the effective domain lockout threshold was 0 even though the custom GPO was configured for five attempts. I checked the GPO link order and corrected it so that `FNTBANK-Domain-Password-Policy` took precedence.
 
-## 3. Test failed login attempts
+I verified the effective policy with:
 
-The Windows 11 client was used to attempt domain sign-in as `FNTBANK\\jsmith` with an incorrect password.
+```powershell
+Get-ADDefaultDomainPasswordPolicy
+```
 
-During troubleshooting, the domain controller's effective account lockout threshold was found to be 0 (disabled), even though the custom GPO showed a threshold of five attempts. The custom GPO link precedence was corrected and the effective domain policy was verified before the final lockout test.
+The effective settings showed a threshold of five invalid attempts, a 15-minute lockout duration, and a 15-minute observation window.
 
-## 4. Verify account lockout
+After the policy correction, the Windows 11 sign-in screen displayed an account lockout message. I then checked the account on the domain controller.
 
-The effective domain policy was confirmed with `Get-ADDefaultDomainPasswordPolicy`:
-
-- Lockout threshold: 5 invalid logon attempts
-- Lockout duration: 15 minutes
-- Lockout observation window: 15 minutes
-
-After the policy precedence correction, the Windows 11 sign-in screen displayed:
-
-`The referenced account is currently locked out and may not be logged on to.`
-
-The domain controller then reported the following result from Active Directory PowerShell:
-
-| Attribute | Verified result |
+| Attribute | Result |
 |---|---|
 | Name | John Smith |
 | Enabled | True |
 | LockedOut | True |
 | BadPwdCount | 5 |
 
-This verifies that the account lockout policy was enforced and the account lockout state was visible on the domain controller.
+This confirmed that the account was locked after the configured number of failed attempts.
 
-John Smith's account was subsequently unlocked. The Reset Password dialog displayed **Account Lockout Status on this Domain Controller: Unlocked**.
+I unlocked the account afterward. The Reset Password dialog showed the account lockout status as **Unlocked**.
 
-## 5. Remove a user from a security group
+## Remove security group membership
 
-In John Smith's **Properties > Member Of** tab, the account was listed as a member of:
+Before the change, John Smith was a member of `Domain Users` and `IT Support`.
 
-- `Domain Users`
-- `IT Support`
+I removed the `IT Support` membership through the account's **Properties > Member Of** tab. The follow-up view showed that `Domain Users` was the remaining group listed.
 
-The `IT Support` membership was removed through the graphical interface. A subsequent screenshot showed that only `Domain Users` remained in the Member Of list.
+## Check folder access after group removal
 
-## 6. Confirm access removal
+After removing John Smith from `IT Support`, I used the Windows 11 client to open:
 
-After removing John Smith from `IT Support`, the Windows 11 client was used to access the file share:
+```
+\\FNT-DC01\BankShares\IT
+```
 
-`\\FNT-DC01\BankShares\IT`
+Windows displayed an access-denied message. This confirmed that John Smith no longer had access to the IT folder after the group membership was removed.
 
-Windows displayed an access-denied message:
+## Final account state
 
-`Windows cannot access \\fnt-DC01\BankShares\IT. You do not have permission to access this resource.`
+At the end of the exercise, John Smith's account was enabled and unlocked. He was no longer a member of `IT Support`.
 
-This confirms that the user could no longer access the IT department folder after removal from the security group.
+## Screenshots
 
-## Final test account state
+The [IAM security administration folder](../screenshots/iam-security-administration/) contains six screenshots showing the lockout, group membership before and after removal, denied access, password reset confirmation, and PowerShell lockout verification.
 
-At the end of the exercise, John Smith was enabled and unlocked, but was no longer a member of `IT Support`. This preserved the result of the group-membership removal and access-denial test.
-
-## Validation checklist
-
-- [x] Disable a test user account.
-- [x] Reset a user's password.
-- [x] Test failed login attempts.
-- [x] Verify account lockout on the client and domain controller.
-- [x] Remove a user from a security group.
-- [x] Confirm that access is removed when permissions are no longer granted.
-
-## Evidence status
-
-The IAM security administration screenshot folder contains six evidence images:
-
-- `01-account-lockout.png`
-- `02-before-group-removal.png`
-- `03-after-group-removal.png`
-- `04-access-denied.png`
-- `05-password-reset-confirmed.png`
-- `06-powershell-lockout-verification.png`
-
-The final image verifies John Smith's account state with `LockedOut = True` and `BadPwdCount = 5`. Do not publish the temporary password or any other credentials.
-
-## Project status
-
-The IAM security administration exercises and their screenshot evidence are complete.
+Do not publish lab passwords or other credentials.
